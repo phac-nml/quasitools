@@ -35,10 +35,8 @@ def test_root_cli_command_discovery_and_context(monkeypatch):
     context.vlog('value: %s', 'ok')
 
     monkeypatch.setattr(root_cli.sys, 'version_info', (2,))
-    try:
+    with pytest.raises(TypeError):
         command.get_command(None, 'distance')
-    except TypeError:
-        pass
 
 
 def test_complexity_group_callback():
@@ -460,7 +458,6 @@ def test_distance_error_and_output_paths(monkeypatch, tmp_path):
         output_file, 'keep_no_coverage',
     )
     output_file.close()
-    output.write_text('distance')
     assert output.read_text() == 'distance'
     cmd_distance.dist(
         None, str(reference), ('one', 'two'), False, False, 1, 3,

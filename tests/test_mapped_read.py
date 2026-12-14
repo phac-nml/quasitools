@@ -97,7 +97,7 @@ class TestMappedReadCollection:
         assert self.mapped_reads_obj.to_consensus(100) == 'AAA'
 
     def test_mask_unconfident_differences(self):
-        read = MappedRead('read', 0, 1, {0: 'a', 1: 'n'}, 0, 2, '+')
+        read = MappedRead('read', 0, 1, {0: 'A', 1: 'N'}, 0, 2, '+')
         self.mapped_reads_obj.mapped_reads = {'read': read}
         variants = type('Variants', (), {
             'variants': {'test': {
